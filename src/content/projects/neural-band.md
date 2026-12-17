@@ -5,6 +5,7 @@ summary: Live hand tracking and a hands-free mouse built on the Meta Neural Band
 tags: [robotics, software]
 role: Sole developer
 featured: true
+badge: 8 signal channels
 order: 1.1
 cover: viewer.png
 ---

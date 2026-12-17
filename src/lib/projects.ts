@@ -10,6 +10,7 @@ type Meta = {
 	featured?: boolean;
 	order?: number;
 	cover?: string;
+	badge?: string;
 	links?: { label: string; href: string }[];
 };
 

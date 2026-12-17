@@ -31,6 +31,12 @@
 				/>
 			</div>
 		{/if}
+		{#if project.badge}
+			<span
+				class="absolute top-4 right-4.5 rotate-3 rounded-full bg-card px-3.5 py-1 text-sm font-bold text-fg shadow-[0_6px_16px_rgb(0_0_0/0.2)]"
+				>{project.badge}</span
+			>
+		{/if}
 	</div>
 	<div class="flex flex-1 flex-col px-6 pt-5 pb-6 sm:px-7">
 		<div class="flex items-baseline justify-between gap-3">

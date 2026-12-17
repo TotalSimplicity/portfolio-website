@@ -5,6 +5,7 @@ summary: The Team HQ for 160+ robotics teams and 1000+ users across 19 countries
 tags: [software, finance, robotics]
 role: Sole developer
 featured: true
+badge: 160+ teams
 order: 1
 cover: robolyst.webp
 links:
