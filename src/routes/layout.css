@@ -78,7 +78,7 @@
 	position: absolute;
 	inset: 0;
 	background: var(--color-contour);
-	mask: url('../lib/assets/contours.svg') top center / 1280px 3200px no-repeat;
+	mask: url('../lib/assets/contours.svg') top center / max(100%, 1280px) auto no-repeat;
 }
 
 :root {
