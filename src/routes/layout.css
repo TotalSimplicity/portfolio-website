@@ -73,7 +73,7 @@
 	z-index: -1;
 	pointer-events: none;
 	background: var(--color-contour);
-	mask: url('/contours.svg') top center / 1280px 3200px no-repeat;
+	mask: url('../lib/assets/contours.svg') top center / 1280px 3200px no-repeat;
 }
 
 :root {
