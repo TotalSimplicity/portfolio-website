@@ -46,19 +46,21 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 sm:px-8">
+<div class="contours" aria-hidden="true"></div>
+
+<div class="mx-auto flex min-h-dvh max-w-[calc(65rem+4rem)] flex-col px-4 sm:px-8">
 	<header
 		class="flex items-center justify-between gap-4 py-6"
 		style:view-transition-name="site-header"
 	>
-		<a href="/" class="text-[0.95rem] font-display tracking-normal hover:text-accent">{site.name}</a
+		<a href="/" class="text-[1.05rem] font-display tracking-normal hover:text-accent">{site.name}</a
 		>
-		<nav class="flex items-center gap-6 text-[0.95rem]">
+		<nav class="flex items-center gap-1 text-[0.95rem] sm:gap-2">
 			{#each nav as item (item.href)}
 				<a
 					href={item.href}
 					aria-current={current(item.href) ? 'page' : undefined}
-					class="text-muted underline-offset-6 hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2"
+					class="rounded-full px-3 py-1.5 font-semibold text-muted transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:card"
 					>{item.label}</a
 				>
 			{/each}
@@ -66,7 +68,7 @@
 				type="button"
 				onclick={toggleTheme}
 				aria-label="Toggle dark mode"
-				class="-m-2 p-2 text-muted hover:text-fg"
+				class="ml-1 grid size-9 place-items-center rounded-full text-muted transition-colors hover:text-fg"
 			>
 				<svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
 					<path d="M12 2a10 10 0 1 0 0 20V2Z" />
@@ -76,22 +78,22 @@
 		</nav>
 	</header>
 
-	<main class="flex-1 pt-6 pb-20 sm:pt-10">
+	<main class="flex-1 pt-8 pb-20 sm:pt-12">
 		{@render children()}
 	</main>
 
-	<footer class="border-t border-line pt-10 pb-12">
+	<footer class="mt-8 border-t border-contour pt-10 pb-12">
 		<p class="text-muted">The best way to reach me is email.</p>
 		<a
 			href="mailto:{site.email}"
-			class="mt-2 inline-block text-[clamp(1.25rem,4vw,2rem)] font-display [overflow-wrap:anywhere] decoration-accent decoration-3 underline-offset-8 hover:underline"
+			class="mt-2 inline-block text-[clamp(1.5rem,4vw,2rem)] font-display [overflow-wrap:anywhere] decoration-accent decoration-2 underline-offset-6 hover:text-accent hover:underline"
 			>{site.email}</a
 		>
 		<ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-muted">
 			{#each site.links as link (link.href)}
-				<li><a href={link.href} class="hover:text-fg" rel="me noopener">{link.label}</a></li>
+				<li><a href={link.href} class="hover:text-accent" rel="me noopener">{link.label}</a></li>
 			{/each}
-			<li><a href="/resume.pdf" class="hover:text-fg">Resume (PDF)</a></li>
+			<li><a href="/resume.pdf" class="hover:text-accent">Resume (PDF)</a></li>
 		</ul>
 	</footer>
 </div>

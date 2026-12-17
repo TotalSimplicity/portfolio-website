@@ -38,21 +38,21 @@
 			type="button"
 			aria-pressed={active === tag}
 			onclick={() => pick(tag)}
-			class="border border-line px-3.5 py-1.5 capitalize transition-colors hover:border-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+			class="rounded-full px-4 py-1.5 font-semibold capitalize card transition-colors hover:border-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
 		>
-			{tag ?? 'all'}<span class="ml-1.5 text-sm tabular-nums opacity-60"
+			{tag ?? 'all'}<span class="ml-1.5 font-mono text-xs opacity-60"
 				>{tag ? projects.filter((p) => p.tags.includes(tag)).length : projects.length}</span
 			>
 		</button>
 	{/each}
 </div>
 
-<ul class="mt-10">
+<ul class="mt-10 grid gap-4">
 	{#each shown as project (project.slug)}
 		<li style:view-transition-name={sorting ? `row-${project.slug}` : undefined}>
 			<ProjectRow {project} level="h2" />
 		</li>
 	{:else}
-		<li class="py-6 text-muted">Nothing here yet.</li>
+		<li class="rounded-3xl p-7 text-muted card">Nothing here yet.</li>
 	{/each}
 </ul>

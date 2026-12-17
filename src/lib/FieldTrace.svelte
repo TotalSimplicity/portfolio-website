@@ -4,7 +4,7 @@
 	type P = { x: number; y: number };
 
 	const STEP = 1 / 120;
-	const ROBOT = 'oklch(0.2 0.012 33)';
+	const ROBOT = 'oklch(0.29 0.1 264)';
 
 	let field: HTMLDivElement;
 	let canvas: HTMLCanvasElement;
@@ -294,15 +294,15 @@
 <figure>
 	<div
 		bind:this={field}
-		class="field relative h-[clamp(240px,46svh,420px)] cursor-crosshair touch-pan-y overflow-hidden bg-field"
+		class="field relative h-[clamp(240px,46svh,420px)] cursor-crosshair touch-pan-y overflow-hidden rounded-3xl bg-field shadow-(--shadow-card)"
 	>
 		<canvas bind:this={canvas} aria-hidden="true" class="absolute inset-0 size-full text-field-ink"
 		></canvas>
 	</div>
 	<figcaption
-		class="mt-3 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 text-sm text-muted"
+		class="mt-3 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 px-1 text-sm text-muted"
 	>
-		<span class="flex gap-4 tabular-nums" aria-hidden="true">
+		<span class="flex gap-4 font-mono text-[0.8rem]" aria-hidden="true">
 			<span>x <span class="text-fg">{telemetry.x}</span> in</span>
 			<span>y <span class="text-fg">{telemetry.y}</span> in</span>
 			<span>θ <span class="text-fg">{telemetry.h}°</span></span>

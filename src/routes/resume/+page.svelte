@@ -52,7 +52,7 @@
 					role: 'Sole developer',
 					href: '/projects/robolyst',
 					points: [
-						'Team platform used by 700+ users on 160+ robotics teams in 19 countries',
+						'Team platform used by 1000+ users on 160+ robotics teams in 19 countries',
 						'Purchasing workflow with approvals and budget-line tracking; fiscal sponsorship with Stripe card issuing and tax-deductible donations',
 						'Rankings and original scouting metrics across 25,000+ teams and 190,000+ matches'
 					]
@@ -149,10 +149,13 @@
 		<span class="rise"><span>Resume</span></span>
 	</h1>
 	<div class="flex flex-wrap gap-3 pb-2">
-		<a href="/resume.pdf" download class="bg-fg px-5 py-2.5 font-medium text-bg hover:bg-accent"
+		<a
+			href="/resume.pdf"
+			download
+			class="lift rounded-full bg-fg px-5 py-2.5 font-semibold text-bg hover:bg-accent"
 			>Download PDF</a
 		>
-		<a href="mailto:{site.email}" class="border border-line px-5 py-2.5 font-medium hover:border-fg"
+		<a href="mailto:{site.email}" class="lift rounded-full px-5 py-2.5 font-semibold card"
 			>Email me</a
 		>
 	</div>
@@ -160,21 +163,19 @@
 
 {#each sections as section (section.heading)}
 	<section class="mt-16 sm:mt-20">
-		<h2 class="pb-4 text-[clamp(1.5rem,3vw,2rem)] font-display">{section.heading}</h2>
-		<ul>
+		<h2 class="pb-5 text-[clamp(1.5rem,3vw,2rem)] font-display">{section.heading}</h2>
+		<ul class="divide-y divide-line rounded-3xl px-5 card sm:px-7">
 			{#each section.entries as entry (entry.title)}
-				<li
-					class="grid grid-cols-[3.75rem_1fr] gap-x-4 border-t border-line py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-x-8"
-				>
-					<span class="pt-0.5 text-sm text-muted tabular-nums">{entry.when}</span>
+				<li class="grid grid-cols-[3.75rem_1fr] gap-x-4 py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-x-8">
+					<span class="pt-1 font-mono text-[0.8rem] text-muted">{entry.when}</span>
 					<div class="min-w-0">
-						<h3 class="font-bold [font-stretch:115%]">
+						<h3 class="font-bold">
 							{#if entry.href}
 								<a href={entry.href} class="hover:text-accent">{entry.title}</a>
 							{:else}
 								{entry.title}
 							{/if}
-							<span class="font-normal text-muted [font-stretch:100%]">&ensp;{entry.role}</span>
+							<span class="font-normal text-muted">&ensp;{entry.role}</span>
 						</h3>
 						{#if entry.points.length}
 							<ul class="mt-2 max-w-[68ch] list-disc space-y-1 pl-5 text-pretty marker:text-accent">

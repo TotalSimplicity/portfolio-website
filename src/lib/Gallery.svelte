@@ -28,7 +28,7 @@
 			<button
 				type="button"
 				onclick={() => open(i)}
-				class="group aspect-square overflow-hidden bg-line"
+				class="group aspect-square overflow-hidden rounded-2xl bg-line"
 				aria-label="Open image {i + 1} of {images.length}"
 			>
 				<enhanced:img
@@ -54,7 +54,7 @@
 		<enhanced:img
 			src={images[index]}
 			alt="{title}, image {index + 1} of {images.length}"
-			class="max-h-full max-w-full object-contain"
+			class="max-h-full max-w-full rounded-2xl object-contain"
 		/>
 		<button
 			type="button"

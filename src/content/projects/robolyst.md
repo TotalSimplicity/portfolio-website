@@ -1,7 +1,7 @@
 ---
 title: Robolyst
 date: 2026-09-01
-summary: The Team HQ for 160+ robotics teams and 700+ users across 19 countries, built solo.
+summary: The Team HQ for 160+ robotics teams and 1000+ users across 19 countries, built solo.
 tags: [software, finance, robotics]
 role: Sole developer
 featured: true
@@ -45,4 +45,4 @@ Team HQ is the core of Robolyst. The hard part was not any single feature, it wa
 
 ## Results
 
-700+ users and 160+ teams, with 161 teams running their season in Team HQ within two months of launch.
+1000+ users and 160+ teams, with 161 teams running their season in Team HQ within two months of launch.
