@@ -82,14 +82,14 @@
 		I'm applying to study finance with a minor in computer science. I built a
 		<a
 			href="/projects/sio2"
-			class="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+			class="underline decoration-accent decoration-2 underline-offset-2 hover:text-accent"
 			>backtesting platform</a
 		>
 		for intraday silver futures, founded a nonprofit that has raised over $14,000 for robotics teams,
 		and am the sole developer of
 		<a
 			href="/projects/robolyst"
-			class="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+			class="underline decoration-accent decoration-2 underline-offset-2 hover:text-accent"
 			>Robolyst</a
 		>, which runs purchasing, budgets, and fiscal sponsorship for 160+ teams in 19 countries.
 	</p>

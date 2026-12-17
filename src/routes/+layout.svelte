@@ -85,7 +85,7 @@
 	<footer class="mt-8 border-t border-contour pt-10 pb-12">
 		<a
 			href="mailto:{site.email}"
-			class="inline-block text-[clamp(1.5rem,4vw,2rem)] font-display [overflow-wrap:anywhere] decoration-accent decoration-2 underline-offset-6 hover:text-accent hover:underline"
+			class="inline-block text-[clamp(1.5rem,4vw,2rem)] font-display [overflow-wrap:anywhere] decoration-accent decoration-2 underline-offset-4 hover:text-accent hover:underline"
 			>{site.email}</a
 		>
 		<ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-muted">
