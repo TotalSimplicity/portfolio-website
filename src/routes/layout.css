@@ -69,9 +69,14 @@
 .contours {
 	position: absolute;
 	inset: 0 0 auto;
-	height: 3200px;
+	height: var(--contours-end, 100%);
 	z-index: -1;
 	pointer-events: none;
+	mask-image: linear-gradient(#000 calc(100% - var(--contours-fade, 0px)), transparent);
+}
+.contours > div {
+	position: absolute;
+	inset: 0;
 	background: var(--color-contour);
 	mask: url('../lib/assets/contours.svg') top center / 1280px 3200px no-repeat;
 }

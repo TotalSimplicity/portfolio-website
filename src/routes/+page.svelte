@@ -5,11 +5,55 @@
 	import RobotDiagram from '#lib/RobotDiagram.svelte';
 	import { projects } from '#lib/projects.ts';
 	import { site } from '#lib/site.ts';
+	import type { Attachment } from 'svelte/attachments';
 
 	const featured = projects.filter((p) => p.featured);
 	const more = projects.filter((p) => !p.featured);
 	const robot = projects.find((p) => p.slug === 'competition-robot')?.cover;
 	const hues = ['violet', 'teal', 'navy', 'orange'];
+
+	const fadeContours: Attachment<HTMLElement> = (section) => {
+		const root = document.documentElement;
+		const set = () =>
+			root.style.setProperty(
+				'--contours-end',
+				`${section.getBoundingClientRect().top + scrollY - 24}px`
+			);
+		root.style.setProperty('--contours-fade', '280px');
+		const ro = new ResizeObserver(set);
+		ro.observe(document.body);
+		set();
+		return () => {
+			ro.disconnect();
+			root.style.removeProperty('--contours-end');
+			root.style.removeProperty('--contours-fade');
+		};
+	};
+
+	const follow: Attachment<SVGSVGElement> = (bot) => {
+		const rail = bot.parentElement!;
+		let raf = 0;
+		const place = () => {
+			raf = 0;
+			const b = bot.getBoundingClientRect();
+			const y = (b.top + b.bottom) / 2 - rail.getBoundingClientRect().top;
+			const m = (((y % 96) + 96) % 96) / 48;
+			const t = m % 1;
+			const dir = m < 1 ? 1 : -1;
+			const x = dir * 21 * t * (1 - t);
+			const tilt = -Math.atan((dir * 21 * (1 - 2 * t)) / 48);
+			bot.style.transform = `translateX(${x}px) rotate(${tilt}rad)`;
+		};
+		const queue = () => (raf ||= requestAnimationFrame(place));
+		addEventListener('scroll', queue, { passive: true });
+		addEventListener('resize', queue);
+		place();
+		return () => {
+			cancelAnimationFrame(raf);
+			removeEventListener('scroll', queue);
+			removeEventListener('resize', queue);
+		};
+	};
 
 	const pills = [
 		{ href: `mailto:${site.email}`, label: 'Email' },
@@ -100,7 +144,11 @@
 		class="rail absolute top-0 bottom-0 -left-[68px] hidden w-6 min-[1200px]:block"
 		aria-hidden="true"
 	>
-		<svg viewBox="0 0 34 34" class="sticky top-[45vh] -mt-11 -ml-[5px] size-[34px]">
+		<svg
+			{@attach follow}
+			viewBox="0 0 34 34"
+			class="sticky top-[45vh] -mt-11 -ml-[5px] size-[34px]"
+		>
 			<rect x="2" y="5" width="7" height="10" rx="3" fill="var(--color-accent)" />
 			<rect x="2" y="19" width="7" height="10" rx="3" fill="var(--color-accent)" />
 			<rect x="25" y="5" width="7" height="10" rx="3" fill="var(--color-accent)" />
@@ -130,7 +178,7 @@
 	</section>
 
 	{#if featured.length}
-		<section class="group/sec relative mt-20">
+		<section {@attach fadeContours} class="group/sec relative mt-20">
 			{@render stop(2)}
 			<div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 				<h2 class="text-[2rem] leading-10 font-bold">Selected work</h2>

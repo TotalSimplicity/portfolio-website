@@ -46,7 +46,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="contours" aria-hidden="true"></div>
+<div class="contours" aria-hidden="true"><div></div></div>
 
 <div class="mx-auto flex min-h-dvh max-w-[calc(65rem+4rem)] flex-col px-4 sm:px-8">
 	<header
